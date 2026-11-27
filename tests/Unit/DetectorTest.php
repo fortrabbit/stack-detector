@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace fortrabbit\Tests\StackDetector\Unit;
 
 use fortrabbit\StackDetector\Detector;
+use fortrabbit\StackDetector\DTO\Composer\PackageVersion;
 use fortrabbit\StackDetector\Factory\FilesystemDetectorFactory;
 use fortrabbit\StackDetector\Enum\NodePackageManagerType;
 use fortrabbit\StackDetector\Enum\StackType;
@@ -254,6 +255,82 @@ class DetectorTest extends TestCase
         $this->assertNotNull($stack);
         $this->assertSame($expectedType, $stack->type);
         $this->assertSame($expectedVersion, $stack->version);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider staticStackDataProvider
+     */
+    public function it_detects_static_stack(string $fixtureFolder, ?string $expectedVersion, StackType $expectedType): void
+    {
+        $fullConfig = $this->sut->getFullConfiguration(
+            sprintf('%s/../fixtures/static-stack/%s', __DIR__, $fixtureFolder)
+        );
+
+        $stack = $fullConfig->stack;
+        $this->assertNotNull($stack);
+        $this->assertSame($expectedType, $stack->type);
+        $this->assertSame($expectedVersion, $stack->version);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider noStaticStackDataProvider
+     */
+    public function it_detects_no_stack_for_non_static_node_apps(string $fixtureFolder): void
+    {
+        $fullConfig = $this->sut->getFullConfiguration(
+            sprintf('%s/../fixtures/static-stack/%s', __DIR__, $fixtureFolder)
+        );
+
+        $this->assertNull($fullConfig->stack);
+    }
+
+    public static function staticStackDataProvider(): array
+    {
+        return [
+            'Hyde 2' => ['hyde/2', '2', StackType::HYDE],
+            'Jigsaw 1' => ['jigsaw/1', '1', StackType::JIGSAW],
+            'Astro 7' => ['astro/7', '7.4', StackType::ASTRO],
+            'Eleventy 3' => ['eleventy/3', '3.1', StackType::ELEVENTY],
+            'Docusaurus 3' => ['docusaurus/3', '3.10.2', StackType::DOCUSAURUS],
+            'VitePress 1' => ['vitepress/1', '1.6', StackType::VITEPRESS],
+            'Vite with React' => ['vite/react', '8.4', StackType::VITE],
+            'Craft CMS with Vite for its assets' => ['craft-cms-with-vite', '4.4', StackType::CRAFT_CMS],
+        ];
+    }
+
+    public static function noStaticStackDataProvider(): array
+    {
+        return [
+            'Astro with the Node SSR adapter' => ['astro/ssr-node'],
+            'SvelteKit on Vite' => ['vite/sveltekit'],
+            'Generic PHP app with Vite for its assets' => ['php-with-vite'],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider npmRequirementDataProvider
+     */
+    public function it_parses_npm_requirements_without_throwing(string $requirement, ?string $expectedVersion): void
+    {
+        $this->assertSame($expectedVersion, new PackageVersion($requirement, null)->getVersion());
+    }
+
+    public static function npmRequirementDataProvider(): array
+    {
+        return [
+            'caret' => ['^5.2.0', '5.2'],
+            'tilde' => ['~3.1.4', '3.1'],
+            'exact' => ['5.0.0', '5.0.0'],
+            'latest' => ['latest', null],
+            'star' => ['*', null],
+            'workspace protocol' => ['workspace:*', null],
+        ];
     }
 
     /** @test */

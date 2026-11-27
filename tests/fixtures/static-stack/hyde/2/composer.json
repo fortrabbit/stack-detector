@@ -1,0 +1,19 @@
+{
+    "name": "hyde/hyde",
+    "description": "Static Site Generator to rapidly create Blogs, Documentation Sites, and more, using Markdown and Blade.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "hyde/framework": "^2.0",
+        "laravel-zero/framework": "^11.0"
+    },
+    "require-dev": {
+        "hyde/realtime-compiler": "^4.0"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "bin": [
+        "hyde"
+    ]
+}

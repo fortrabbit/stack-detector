@@ -6,6 +6,14 @@ namespace fortrabbit\StackDetector\Factory;
 
 use fortrabbit\StackDetector\Composer\ComposerConfigProvider;
 use fortrabbit\StackDetector\Composer\PackageVersionProvider;
+use fortrabbit\StackDetector\Node\PackageJsonProvider;
+use fortrabbit\StackDetector\StackDetector\AstroDetector;
+use fortrabbit\StackDetector\StackDetector\DocusaurusDetector;
+use fortrabbit\StackDetector\StackDetector\EleventyDetector;
+use fortrabbit\StackDetector\StackDetector\HydeDetector;
+use fortrabbit\StackDetector\StackDetector\JigsawDetector;
+use fortrabbit\StackDetector\StackDetector\ViteDetector;
+use fortrabbit\StackDetector\StackDetector\VitePressDetector;
 use fortrabbit\StackDetector\StackDetector\BoltCMSDetector;
 use fortrabbit\StackDetector\StackDetector\CakePhpDetector;
 use fortrabbit\StackDetector\StackDetector\CodeigniterDetector;
@@ -36,6 +44,7 @@ trait HasStackDetectors
     private function getStackDetectors(
         ComposerConfigProvider $composerConfigProvider,
         AdapterInterface $adapter,
+        PackageJsonProvider $packageJsonProvider,
     ): array {
         $composerConfigProvider = new ComposerConfigProvider($adapter);
         $packageVersionProvider = new PackageVersionProvider($composerConfigProvider);
@@ -62,6 +71,13 @@ trait HasStackDetectors
             new TwillDetector($packageVersionProvider),
             new Typo3Detector($packageVersionProvider),
             new WinterCMSDetector($packageVersionProvider),
+            new HydeDetector($packageVersionProvider),
+            new JigsawDetector($packageVersionProvider),
+            new AstroDetector($packageJsonProvider),
+            new EleventyDetector($packageJsonProvider),
+            new DocusaurusDetector($packageJsonProvider),
+            new VitePressDetector($packageJsonProvider),
+            new ViteDetector($packageJsonProvider, $composerConfigProvider),
         ];
     }
 }
