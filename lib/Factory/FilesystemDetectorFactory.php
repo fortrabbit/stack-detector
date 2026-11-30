@@ -27,7 +27,7 @@ class FilesystemDetectorFactory
             $packageJsonProvider,
             $adapter
         );
-        $stackDetectors = $this->getStackDetectors($composerConfigProvider, $adapter);
+        $stackDetectors = $this->getStackDetectors($composerConfigProvider, $adapter, $packageJsonProvider);
 
         return new Detector(
             $phpConfigurationDetector,

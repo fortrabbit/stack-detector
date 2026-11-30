@@ -6,12 +6,17 @@ namespace fortrabbit\StackDetector\Enum;
 
 enum StackType: string
 {
+    case ASTRO = 'astro';
     case BOLT_CMS = 'bolt-cms';
     case CAKE_PHP = 'cakephp';
     case CODEIGNITER = 'codeigniter';
     case CRAFT_CMS = 'craft-cms';
+    case DOCUSAURUS = 'docusaurus';
     case DRUPAL = 'drupal';
+    case ELEVENTY = 'eleventy';
     case GRAV_CMS = 'grav-cms';
+    case HYDE = 'hyde';
+    case JIGSAW = 'jigsaw';
     case KIRBY_CMS = 'kirby-cms';
     case LARAVEL = 'laravel';
     case LEAF_PHP = 'leaf';
@@ -25,6 +30,8 @@ enum StackType: string
     case TEMPEST = 'tempest';
     case TWILL = 'twill';
     case TYPO3_CMS = 'typo3-cms';
+    case VITE = 'vite';
+    case VITEPRESS = 'vitepress';
     case WINTER_CMS = 'winter-cms';
     case WORDPRESS = 'wordpress';
 }

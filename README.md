@@ -28,6 +28,18 @@ Supported Stacks for now:
 - Winter CMS
 - Wordpress
 
+Supported static site generators:
+
+- Astro (static only: not with an SSR adapter such as `@astrojs/node`, `@astrojs/vercel`, `@astrojs/netlify` or `@astrojs/cloudflare`)
+- Docusaurus
+- Eleventy
+- Hyde
+- Jigsaw
+- VitePress
+- Vite (plain React, Vue or Svelte single page apps: not when the repository has a `composer.json`, uses one of the generators above, or uses an SSR framework such as Nuxt, Next.js, SvelteKit, Remix, React Router or SolidStart)
+
+PHP stacks are checked first, so a PHP app that uses Vite for its assets is still detected as that PHP stack. Node packages are read from `dependencies` and `devDependencies` in `package.json`, and the version comes from the requirement (`^7.4.13` gives `7.4`).
+
 It also detects if the repository uses nodeJS. If so, it detects node version (through .nvmrc or .node-version), node version requirements, and package manager.
 
 Detected package managers:
