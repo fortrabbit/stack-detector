@@ -1,0 +1,8 @@
+{
+    "content-hash": "1a2b3c4d5e6f708192a3b4c5d6e7f809",
+    "packages": [
+        { "name": "filament/filament", "version": "v5.12.3", "type": "library" },
+        { "name": "laravel/framework", "version": "v12.20.0", "type": "library" }
+    ],
+    "packages-dev": []
+}

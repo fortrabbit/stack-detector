@@ -11,6 +11,7 @@ Supported Stacks for now:
 - Codeigniter
 - Craft CMS
 - Drupal
+- Filament
 - Grav CMS
 - Kirby CMS
 - Laravel

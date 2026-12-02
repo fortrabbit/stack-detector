@@ -12,6 +12,8 @@ use fortrabbit\StackDetector\Node\PackageJsonProvider;
 
 class NodeConfigurationDetector
 {
+    private const array LOCK_FILES = ['package-lock.json', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb', 'yarn.lock'];
+
     public function __construct(
         private PackageJsonProvider $packageJsonProvider,
         private AdapterInterface $adapter,
@@ -35,6 +37,7 @@ class NodeConfigurationDetector
             $this->getVersionRequirements($baseUri, $subFolder),
             $this->getPackageManagerType($baseUri, $subFolder),
             $packageJsonConfig,
+            $this->hasLockFile($baseUri, $subFolder),
         );
     }
 
@@ -97,6 +100,17 @@ class NodeConfigurationDetector
         $version = ltrim($firstLine, 'v');
 
         return $version ?: null;
+    }
+
+    private function hasLockFile(string $baseUri, ?string $subFolder = null): bool
+    {
+        foreach (self::LOCK_FILES as $filename) {
+            if ($this->adapter->fileExists($baseUri, $subFolder, $filename)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function getPackageManagerType(

@@ -14,6 +14,7 @@ readonly class NodeConfiguration
         public NodePackageManagerType $packageManager,
         /** @var array<string, mixed> */
         public array $packageJsonContent,
+        public bool $hasLockFile = false,
     ) {
     }
 }

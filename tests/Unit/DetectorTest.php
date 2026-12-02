@@ -173,6 +173,19 @@ class DetectorTest extends TestCase
     /**
      * @test
      */
+    public function it_tells_whether_the_repository_has_a_lock_file(): void
+    {
+        $locked = $this->sut->getFullConfiguration(sprintf('%s/../fixtures/%s', __DIR__, 'node-configuration/npm-lock'));
+        $unlocked = $this->sut->getFullConfiguration(sprintf('%s/../fixtures/%s', __DIR__, 'node-configuration/full-package-json'));
+
+        $this->assertTrue($locked?->nodeConfiguration?->hasLockFile);
+        $this->assertFalse($unlocked?->nodeConfiguration?->hasLockFile);
+        $this->assertSame(NodePackageManagerType::NPM, $unlocked->nodeConfiguration->packageManager);
+    }
+
+    /**
+     * @test
+     */
     public function it_detects_pnpm(): void
     {
         $fullConfig = $this->sut->getFullConfiguration(
@@ -592,6 +605,10 @@ class DetectorTest extends TestCase
             'Laravel unknown version' => ['laravel/unknown', null, StackType::LARAVEL],
 
             'Bolt CMS 5' => ['bolt_cms/5', '5', StackType::BOLT_CMS],
+            'Bolt CMS 6 with Symfony in composer.lock' => ['bolt_cms/6-locked', '6.1.10', StackType::BOLT_CMS],
+
+            'Filament 5 with Laravel in composer.lock' => ['filament/5-locked', '5.12.3', StackType::FILAMENT],
+            'Lunar 1 with Filament and Laravel in composer.lock' => ['lunar/1-locked', '1.0.0', StackType::LUNAR],
 
             'Cake PHP 5' => ['cakephp/5', '5.1', StackType::CAKE_PHP],
 
