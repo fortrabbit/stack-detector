@@ -1,0 +1,8 @@
+{
+    "name": "lunarphp/livewire-starter-kit",
+    "type": "project",
+    "require": {
+        "laravel/framework": "^11.0",
+        "lunarphp/lunar": "^1.0"
+    }
+}

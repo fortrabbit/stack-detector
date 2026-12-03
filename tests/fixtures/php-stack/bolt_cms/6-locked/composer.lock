@@ -1,0 +1,8 @@
+{
+    "content-hash": "8f0c1b2a3d4e5f60718293a4b5c6d7e8",
+    "packages": [
+        { "name": "bolt/core", "version": "6.1.10", "type": "symfony-bundle" },
+        { "name": "symfony/framework-bundle", "version": "v7.3.4", "type": "symfony-bundle" }
+    ],
+    "packages-dev": []
+}

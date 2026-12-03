@@ -1,0 +1,8 @@
+{
+    "name": "bolt/project",
+    "type": "project",
+    "require": {
+        "bolt/core": "^6.1",
+        "symfony/flex": "^2.4"
+    }
+}

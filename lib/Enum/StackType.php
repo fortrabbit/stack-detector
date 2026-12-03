@@ -14,6 +14,7 @@ enum StackType: string
     case DOCUSAURUS = 'docusaurus';
     case DRUPAL = 'drupal';
     case ELEVENTY = 'eleventy';
+    case FILAMENT = 'filament';
     case GRAV_CMS = 'grav-cms';
     case HYDE = 'hyde';
     case JIGSAW = 'jigsaw';

@@ -9,9 +9,11 @@ use fortrabbit\StackDetector\Enum\StackType;
 
 class BoltCMSDetector extends BaseComposerTypeDetector implements StackDetectorInterface
 {
+    public const string PACKAGE_NAME = 'bolt/core';
+
     protected function packagesToSearch(): array
     {
-        return ['bolt/core'];
+        return [self::PACKAGE_NAME];
     }
 
     protected function detectedStackType(): StackType

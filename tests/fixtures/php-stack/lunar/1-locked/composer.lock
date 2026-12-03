@@ -1,0 +1,9 @@
+{
+    "content-hash": "9e8d7c6b5a4f30211f2e3d4c5b6a7980",
+    "packages": [
+        { "name": "filament/filament", "version": "v3.3.0", "type": "library" },
+        { "name": "laravel/framework", "version": "v11.40.0", "type": "library" },
+        { "name": "lunarphp/lunar", "version": "1.0.0", "type": "library" }
+    ],
+    "packages-dev": []
+}
