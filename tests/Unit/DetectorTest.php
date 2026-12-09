@@ -308,6 +308,9 @@ class DetectorTest extends TestCase
             'Jigsaw 1' => ['jigsaw/1', '1', StackType::JIGSAW],
             'Astro 7' => ['astro/7', '7.4', StackType::ASTRO],
             'Eleventy 3' => ['eleventy/3', '3.1', StackType::ELEVENTY],
+            'Hugo new site' => ['hugo/new-site', null, StackType::HUGO],
+            'Hugo with a YAML config' => ['hugo/yaml-config', null, StackType::HUGO],
+            'Hugo with a legacy config.toml next to themes' => ['hugo/legacy-config', null, StackType::HUGO],
             'Docusaurus 3' => ['docusaurus/3', '3.10.2', StackType::DOCUSAURUS],
             'VitePress 1' => ['vitepress/1', '1.6', StackType::VITEPRESS],
             'Vite with React' => ['vite/react', '8.4', StackType::VITE],
@@ -321,6 +324,7 @@ class DetectorTest extends TestCase
             'Astro with the Node SSR adapter' => ['astro/ssr-node'],
             'SvelteKit on Vite' => ['vite/sveltekit'],
             'Generic PHP app with Vite for its assets' => ['php-with-vite'],
+            'config.toml without a themes or content folder' => ['config-toml-only'],
         ];
     }
 

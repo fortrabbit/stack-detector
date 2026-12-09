@@ -11,6 +11,7 @@ use fortrabbit\StackDetector\StackDetector\AstroDetector;
 use fortrabbit\StackDetector\StackDetector\DocusaurusDetector;
 use fortrabbit\StackDetector\StackDetector\EleventyDetector;
 use fortrabbit\StackDetector\StackDetector\FilamentDetector;
+use fortrabbit\StackDetector\StackDetector\HugoDetector;
 use fortrabbit\StackDetector\StackDetector\HydeDetector;
 use fortrabbit\StackDetector\StackDetector\JigsawDetector;
 use fortrabbit\StackDetector\StackDetector\ViteDetector;
@@ -75,6 +76,7 @@ trait HasStackDetectors
             new FilamentDetector($packageVersionProvider),
             new HydeDetector($packageVersionProvider),
             new JigsawDetector($packageVersionProvider),
+            new HugoDetector($adapter),
             new AstroDetector($packageJsonProvider),
             new EleventyDetector($packageJsonProvider),
             new DocusaurusDetector($packageJsonProvider),

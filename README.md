@@ -34,6 +34,7 @@ Supported static site generators:
 - Astro (static only: not with an SSR adapter such as `@astrojs/node`, `@astrojs/vercel`, `@astrojs/netlify` or `@astrojs/cloudflare`)
 - Docusaurus
 - Eleventy
+- Hugo (a `hugo.toml`, `hugo.yaml` or `hugo.json` in the root, or a `config.toml` next to a `themes` or `content` folder)
 - Hyde
 - Jigsaw
 - VitePress

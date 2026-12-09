@@ -16,6 +16,7 @@ enum StackType: string
     case ELEVENTY = 'eleventy';
     case FILAMENT = 'filament';
     case GRAV_CMS = 'grav-cms';
+    case HUGO = 'hugo';
     case HYDE = 'hyde';
     case JIGSAW = 'jigsaw';
     case KIRBY_CMS = 'kirby-cms';
